@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Agent 学习助手 Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI Agent Learning Assistant</p>
+            <h1>学习助手 Demo</h1>
+          </div>
+          <div class="status">
+            <span class="dot"></span>
+            <span>本地资料库</span>
+          </div>
+        </header>
+
+        <section class="ask-panel">
+          <label for="question">学习问题</label>
+          <div class="ask-row">
+            <textarea id="question" rows="3" placeholder="例如：Agent 是怎么调用工具并组织上下文的？"></textarea>
+            <button id="askBtn" title="开始提问">发送</button>
+          </div>
+          <div class="quick-prompts">
+            <button data-question="Agent 是怎么调用工具并组织上下文的？">Agent 工具调用</button>
+            <button data-question="JWT 权限认证的流程是什么？">JWT 权限认证</button>
+            <button data-question="Linux 服务排查常用哪些命令？">Linux 排查</button>
+          </div>
+        </section>
+
+        <section class="answer-layout">
+          <article class="answer-panel">
+            <div class="section-title">
+              <h2>回答</h2>
+              <span id="answerState">等待问题</span>
+            </div>
+            <pre id="answer">输入一个学习问题后，Agent 会检索资料、组织上下文并生成回答。</pre>
+          </article>
+
+          <aside class="trace-panel">
+            <div class="section-title">
+              <h2>执行过程</h2>
+              <span>Trace</span>
+            </div>
+            <ol id="trace"></ol>
+          </aside>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <section>
+          <div class="section-title">
+            <h2>添加资料</h2>
+          </div>
+          <form id="docForm">
+            <input id="course" placeholder="课程，如 AI Agent" />
+            <input id="title" placeholder="标题，如 Memory 记忆" />
+            <textarea id="content" rows="5" placeholder="资料内容"></textarea>
+            <button type="submit">加入资料库</button>
+          </form>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>资料库</h2>
+            <span id="docCount">0 条</span>
+          </div>
+          <div id="documents" class="doc-list"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>最近提问</h2>
+          </div>
+          <div id="history" class="history-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
